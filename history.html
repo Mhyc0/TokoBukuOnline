@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Transaksi - Toko Buku Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>History & Laporan</h1>
+        <nav>
+            <a href="dashboard.html">Kembali ke Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="history-container">
+        <div class="main-header">
+            <h2>Semua Riwayat Pesanan</h2>
+        </div>
+        
+        <div class="table-wrapper">
+            <table id="historyTable">
+                <thead>
+                    <tr>
+                        <th>Nomor DO / Kode</th>
+                        <th>Nama Pemesan</th>
+                        <th>Tanggal Kirim</th>
+                        <th>Total Pembayaran</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="historyBody">
+                    </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

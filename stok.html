@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Buku - Toko Buku Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head><body>
+    <header>
+        <h1>Katalog Buku & Stok</h1>
+        <nav>
+            <a href="dashboard.html">Kembali ke Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="stok-container">
+        
+        <div class="main-header">
+            <h2>Daftar Buku Tersedia</h2>
+            <button id="tambahStokButton">Tambah Buku Baru</button> 
+        </div>
+
+        <div class="table-wrapper">
+            <table id="katalogTable">
+                <thead>
+                    <tr>
+                        <th>Kode Barang</th>
+                        <th>Nama Barang</th>
+                        <th>Jenis</th>
+                        <th>Edisi</th>
+                        <th>Stok</th>
+                        <th>Harga</th>
+                        <th>Cover</th>
+                        <th>Aksi</th> 
+                    </tr>
+                </thead>
+                <tbody id="katalogBody">
+                    </tbody>
+            </table>
+        </div> 
+
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

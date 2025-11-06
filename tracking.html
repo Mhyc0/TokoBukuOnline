@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Pengiriman - Toko Buku Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Tracking Pengiriman</h1>
+        <nav>
+            <a href="dashboard.html">Kembali ke Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="tracking-container">
+        <form id="trackingForm">
+            <div class="form-group">
+                <label for="nomorDO">Input Nomor Delivery Order (DO):</label>
+                <input type="text" id="nomorDO" name="nomorDO" placeholder="Contoh: 20230012" required> </div>
+            <button type="submit" id="cariButton">Cari</button> </form>
+
+        <hr>
+
+        <div id="trackingResult" style="display:none;">
+            <h2>Hasil Tracking</h2>
+            <div class="tracking-summary">
+                <p>Nama Pemesan: <strong id="namaPemesan"></strong></p>
+                <p>Ekspedisi: <span id="ekspedisiDetail"></span></p>
+                <p>Tanggal Kirim: <span id="tanggalKirim"></span></p>
+                <p>Jenis Paket: <span id="jenisPaket"></span></p>
+                <p>Total Pembayaran: <strong id="totalBayar"></strong></p>
+            </div>
+
+            <div class="status-section">
+                <h3>Status Saat Ini: <span id="statusPengiriman"></span></h3>
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <h3>Riwayat Perjalanan</h3>
+            <table id="perjalananTable">
+                <thead>
+                    <tr>
+                        <th>Waktu</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody id="perjalananBody">
+                    </tbody>
+            </table>
+        </div>
+        <div id="trackingNotFound" style="display:none; color: red;">
+            <p>Nomor Delivery Order tidak ditemukan.</p>
+        </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

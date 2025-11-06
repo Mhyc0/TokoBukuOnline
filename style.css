@@ -1,0 +1,514 @@
+/*
+================================
+1. Modern Setup: CSS Variables & Global Reset
+================================
+*/
+:root {
+    --primary-main: #1976d2; /* Biru utama */
+    --primary-dark: #0d47a1; /* Biru tua */
+    --primary-light: #e3f2fd; /* Biru sangat muda */
+    --white: #ffffff;
+    --grey-bg: #f4f7f6;  /* Latar belakang halaman */
+    --grey-text: #555;   /* Teks bodi */
+    --grey-dark: #222;   /* Judul */
+    --border-light: #e0e0e0;
+    
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --border-radius: 8px;
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--grey-bg);
+    color: var(--grey-text);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--grey-dark);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+
+/*
+================================
+2. Layout (Header, Main, Nav)
+================================
+*/
+header {
+    /* Gradient modern untuk header */
+    background: linear-gradient(90deg, var(--primary-main), var(--primary-dark));
+    color: var(--white);
+    padding: 1.25rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    color: var(--white);
+    font-size: 1.5rem;
+}
+
+header nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+header nav a:hover {
+    opacity: 0.8;
+}
+
+main {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+}
+
+/*
+================================
+3. Reusable Components (Form, Button, Table)
+================================
+*/
+
+/* Forms */
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--grey-dark);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+}
+
+/* Efek modern saat input di-klik (focus) */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type:"number"]:focus {
+    border-color: var(--primary-main);
+    box-shadow: 0 0 0 3px var(--primary-light);
+    outline: none;
+}
+
+/* Buttons */
+button {
+    background-color: var(--primary-main);
+    color: var(--white);
+    padding: 0.9rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+button:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px); /* Efek 'angkat' kecil */
+    box-shadow: var(--shadow-sm);
+}
+
+/* Tables (Desain Modern: tanpa border vertikal) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+
+table th, table td {
+    padding: 1rem;
+    text-align: left;
+    vertical-align: middle;
+    /* Hilangkan semua border, ganti dengan border-bottom */
+    border: none;
+    border-bottom: 1px solid var(--border-light);
+}
+
+table th {
+    background-color: var(--grey-bg);
+    font-weight: 700;
+    color: var(--grey-dark);
+    /* Border bawah header tabel lebih tebal */
+    border-bottom-width: 2px;
+}
+
+/* Baris 'zebra' untuk keterbacaan */
+table tbody tr:nth-child(even) {
+    background-color: var(--grey-bg);
+}
+
+.cover-thumb {
+    width: 60px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/*
+================================
+4. Halaman Login & Modal (Perbaikan Posisi Tombol)
+================================
+*/
+.login-container {
+    max-width: 450px;
+    margin: 3rem auto;
+    padding: 2.5rem;
+    border: none; /* Shadow lebih baik dari border */
+    box-shadow: var(--shadow-md);
+    border-radius: var(--border-radius);
+}
+
+/* Tombol Login utama: dibuat full-width */
+.login-container button[type="submit"] {
+    width: 100%;
+    padding: 0.9rem;
+    font-size: 1.1rem;
+    margin-top: 1rem;
+}
+
+/* Posisi tombol 'Lupa Password' & 'Daftar' */
+.login-links {
+    margin-top: 1.5rem;
+    text-align: center; /* Posisikan di tengah */
+}
+
+.login-links button {
+    background: none;
+    color: var(--primary-main);
+    text-decoration: underline;
+    padding: 0;
+    margin: 0 0.5rem; /* Beri jarak */
+    font-size: 0.9rem;
+}
+.login-links button:hover {
+    background: none;
+    transform: none;
+    box-shadow: none;
+    color: var(--primary-dark);
+}
+
+/* Modal Box (Sama, sudah cukup modern) */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+    padding-top: 60px;
+}
+.modal-content {
+    background-color: var(--white);
+    margin: 5% auto;
+    padding: 2rem;
+    border: 1px solid var(--border-light);
+    width: 90%;
+    max-width: 500px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    position: relative;
+}
+.close-button {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+}
+.close-button:hover,
+.close-button:focus {
+    color: var(--grey-dark);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/*
+================================
+5. Dashboard (Perbaikan Posisi & Desain Tombol)
+================================
+*/
+.navigation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+/* INI PERUBAHAN UTAMA UNTUK TOMBOL DASHBOARD */
+.nav-button {
+    /* Ubah tombol jadi 'card' putih */
+    background-color: var(--white);
+    border: 1px solid var(--border-light);
+    color: var(--primary-dark);
+    box-shadow: var(--shadow-sm);
+    
+    padding: 1.5rem;
+    text-decoration: none;
+    text-align: left; /* Teks di kiri */
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-radius: var(--border-radius);
+    transition: var(--transition);
+}
+
+.nav-button:hover {
+    /* Efek 'angkat' yang lebih jelas saat di-hover */
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    color: var(--primary-main);
+    border-color: var(--primary-main);
+}
+
+/* CSS untuk ikon (jika Anda menambahkannya) */
+.nav-button .icon {
+    font-size: 2.5rem; /* Ukuran ikon */
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--primary-main);
+}
+
+/*
+================================
+6. Halaman Tracking
+================================
+*/
+#trackingResult {
+    margin-top: 2rem;
+}
+
+.tracking-summary {
+    background-color: var(--grey-bg);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-light);
+}
+.tracking-summary p {
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    background-color: var(--border-light);
+    border-radius: 5px;
+    height: 10px; /* Dibuat lebih tipis dan modern */
+    overflow: hidden; 
+    margin-top: 0.5rem;
+}
+
+/* Tambahan: Progress Bar Inner */
+/* Anda perlu update JS untuk menargetkan #progressBarInner */
+#progressBar {
+    width: 0%; /* Diatur oleh JS */
+    height: 10px;
+    background-color: var(--primary-main);
+    border-radius: 5px;
+    transition: width 0.5s ease, background-color 0.5s ease;
+}
+
+/*
+================================
+7. Halaman Stok (Perbaikan)
+================================
+*/
+
+/* Tata letak untuk header (Judul & Tombol) */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem; /* Jarak ke tabel */
+}
+
+/* Mengatur ukuran tombol 'Tambah' agar tidak terlalu besar */
+.main-header button {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Wrapper tabel untuk responsif mobile */
+.table-wrapper {
+    overflow-x: auto; /* Penting: Membuat tabel bisa scroll horizontal */
+    width: 100%;
+}
+
+/* Pastikan tabel di dalamnya menggunakan lebar minimum */
+.table-wrapper table {
+    min-width: 800px; /* Paksa tabel jadi lebar, agar bisa di-scroll */
+}
+/*
+================================
+8. Halaman Checkout (BARU)
+================================
+*/
+
+/* Tata letak 2 kolom */
+.checkout-layout {
+    display: grid;
+    /* Kolom 1 (form) 60%, Kolom 2 (ringkasan) 40% */
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem; /* Jarak antar kolom */
+}
+
+/* Penampung form */
+.checkout-form fieldset {
+    border: 1px solid var(--border-light);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.checkout-form legend {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--grey-dark);
+    padding: 0 0.5rem; /* Beri spasi dari border */
+}
+
+.checkout-form button[type="submit"] {
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+/* Kolom Ringkasan (kanan) */
+.checkout-summary {
+    background-color: var(--grey-bg);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-light);
+    /* Penting agar tetap 'nempel' saat di-scroll */
+    position: sticky;
+    top: 2rem;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+}
+.cart-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.cart-item .cover-thumb {
+    width: 50px;
+    height: 75px;
+    margin-right: 1rem;
+}
+.cart-item .item-details {
+    flex-grow: 1;
+}
+.cart-item .item-title {
+    font-weight: 600;
+    color: var(--grey-dark);
+}
+
+/* Ringkasan Total Harga */
+.total-section {
+    margin-top: 1rem;
+}
+.total-section p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+.total-section h3 {
+    display: flex;
+    justify-content: space-between;
+    color: var(--grey-dark);
+    margin-top: 1rem;
+}
+.total-section hr {
+    border: none;
+    border-top: 1px dashed var(--border-light);
+    margin: 1rem 0;
+}
+
+
+/* Responsif: Buat jadi 1 kolom di HP */
+@media (max-width: 768px) {
+    .checkout-layout {
+        grid-template-columns: 1fr; /* Jadi 1 kolom */
+    }
+
+    .checkout-summary {
+        /* Balik urutan di HP, ringkasan di atas */
+        grid-row: 1;
+        position: static; /* Hapus 'sticky' */
+    }
+}
+/*
+================================
+9. Tombol Keranjang (BARU)
+================================
+*/
+
+/* Tombol Beli di halaman Stok */
+.btn-beli {
+    background-color: #00897b; /* Warna hijau teal */
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+.btn-beli:hover {
+    background-color: #00695c; /* Hijau lebih tua */
+}
+
+/* Tombol Hapus di halaman Checkout */
+.btn-hapus-item {
+    background-color: #d32f2f; /* Warna merah */
+    color: var(--white);
+    padding: 0.25rem 0.5rem;
+    font-size: 0.8rem;
+    margin-left: 1rem;
+}
+.btn-hapus-item:hover {
+    background-color: #c62828; /* Merah lebih tua */
+}

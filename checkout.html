@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout Pemesanan - Toko Buku Online</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Checkout Pemesanan</h1>
+        <nav>
+            <a href="dashboard.html">Kembali ke Dashboard</a>
+            <a href="stok.html">Lanjut Belanja</a>
+        </nav>
+    </header>
+
+    <main class="checkout-container">
+        <div class="checkout-layout">
+
+            <section class="checkout-form">
+                <h2>Informasi Pemesan & Pembayaran</h2>
+                
+                <form id="checkoutForm">
+                    <fieldset>
+                        <legend>Data Pemesan</legend>
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap:</label>
+                            <input type="text" id="nama" required placeholder="Masukkan nama Anda">
+                        </div>
+                        <div class="form-group">
+                            <label for="alamat">Alamat Kirim:</label>
+                            <textarea id="alamat" rows="4" required placeholder="Masukkan alamat lengkap"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="telepon">Nomor Telepon:</label>
+                            <input type="text" id="telepon" required placeholder="08xx xxxx xxxx">
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Pengiriman & Pembayaran</legend>
+                        <div class="form-group">
+                            <label for="ekspedisi">Pilih Ekspedisi:</label>
+                            <select id="ekspedisi" required>
+                                <option value="">-- Pilih Jasa Kirim --</option>
+                                <option value="JNE">JNE</option>
+                                <option value="Pos Indonesia">Pos Indonesia</option>
+                                <option value="SiCepat">SiCepat</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="metodeBayar">Metode Pembayaran:</label>
+                            <select id="metodeBayar" required>
+                                <option value="">-- Pilih Metode Bayar --</option>
+                                <option value="BCA-VA">BCA Virtual Account</option>
+                                <option value="GoPay">GoPay</option>
+                                <option value="COD">Bayar di Tempat (COD)</option>
+                            </select>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-actions">
+                        <button type="submit" id="konfirmasiPesananButton">Konfirmasi & Bayar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="checkout-summary">
+                <h2>Ringkasan Pesanan Anda</h2>
+                
+                <div id="keranjangPemesanan">
+                    <div class="cart-item">
+                        <img src="img/kepemimpinan.jpg" alt="Kepemimpinan" class="cover-thumb">
+                        <div class="item-details">
+                            <p class="item-title">Kepemimpinan</p>
+                            <p class="item-price">Rp 150.000 x 1</p>
+                        </div>
+                    </div>
+                    <div class="cart-item">
+                        <img src="img/mikrobiologi.jpg" alt="Mikrobiologi" class="cover-thumb">
+                        <div class="item-details">
+                            <p class="item-title">Mikrobiologi Dasar</p>
+                            <p class="item-price">Rp 200.000 x 1</p>
+                        </div>
+                    </div>
+                    </div>
+
+                <hr>
+
+                <div class="total-section">
+                    <p>Subtotal: <span id="subtotalHarga">Rp 350.000</span></p>
+                    <p>Ongkos Kirim: <span id="ongkirHarga">Rp 10.000</span></p>
+                    <hr>
+                    <h3>Total Pembayaran: <span id="totalHarga">Rp 360.000</span></h3>
+                </div>
+            </section>
+
+        </div> </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
